@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explora Panamá | Centro de Ciencias, Arte y Tecnología para niños</title>
+  <meta name="description" content="Explora Panamá es un Centro de Ciencias, Arte y Tecnología con cerca de 70 exhibiciones interactivas, laboratorio, robótica, planetario y sendero ecológico. Niños que aprenden jugando. Visitas para familias, colegios y grupos en Condado del Rey, Panamá. Reserva por WhatsApp." />
+  <meta name="keywords" content="museo infantil Panamá, ciencia arte tecnología, Explora Panamá, exhibiciones interactivas, giras escolares, planetario, robótica, Condado del Rey" />
+  <meta property="og:title" content="Explora Panamá | Ciencia, Arte y Tecnología para niños" />
+  <meta property="og:description" content="Cerca de 70 exhibiciones interactivas, laboratorio, robótica, planetario y sendero ecológico. Aprender jugando para familias, colegios y grupos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PA" />
+ 
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+ 
+  <style>
+    :root {
+      --bg: #070712;
+      --bg-2: #0d1022;
+      --ink: #f8f7ff;
+      --muted: rgba(248, 247, 255, 0.68);
+      --muted-2: rgba(248, 247, 255, 0.48);
+      --purple: #7b45ff;
+      --purple-2: #4d28d8;
+      --cyan: #14d7ff;
+      --green: #00a651;
+      --whatsapp: #25d366;
+      --orange: #ff5a1f;
+      --yellow: #ffc928;
+      --pink: #ff4fb6;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.14);
+      --line: rgba(255, 255, 255, 0.14);
+      --shadow: 0 30px 110px rgba(0, 0, 0, 0.4);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --container: 1180px;
+    }
+ 
+    * {
+      box-sizing: border-box;
+    }
+ 
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+ 
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(123, 69, 255, 0.32), transparent 34%),
+        radial-gradient(circle at 78% 18%, rgba(20, 215, 255, 0.18), transparent 32%),
+        linear-gradient(180deg, #05050d 0%, #090a16 44%, #070712 100%);
+      overflow-x: hidden;
+    }
+ 
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      background:
+        linear-gradient(rgba(255,255,255,0.018) 50%, rgba(0,0,0,0.05) 50%),
+        radial-gradient(circle at center, transparent 0 52%, rgba(0,0,0,.35) 100%);
+      background-size: 100% 4px, 100% 100%;
+      mix-blend-mode: overlay;
+      opacity: 0.58;
+    }
+ 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+ 
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+ 
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+ 
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+ 
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+ 
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: grid;
+      place-items: center;
+      background: #05050d;
+      color: var(--ink);
+    }
+ 
+    .loader__inner {
+      text-align: center;
+      width: min(420px, calc(100% - 40px));
+    }
+ 
+    .loader__mark {
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: #111;
+      font-size: 44px;
+      box-shadow: 0 0 80px rgba(255,90,31,.32);
+    }
+ 
+    .loader__text {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-size: clamp(2.2rem, 8vw, 4.5rem);
+      line-height: .88;
+      margin: 0 0 22px;
+    }
+ 
+    .loader__bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+ 
+    .loader__progress {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--orange), var(--yellow));
+    }
+ 
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 82px;
+      z-index: 80;
+      color: var(--ink);
+      background: linear-gradient(180deg, rgba(5, 5, 13, .86), rgba(5, 5, 13, .26) 80%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+ 
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+ 
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+    }
+ 
+    .brand__mark {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: #14101d;
+      font-size: 25px;
+      box-shadow: 0 12px 40px rgba(255, 90, 31, .24);
+    }
+ 
+    .brand__text {
+      display: grid;
+      line-height: 1;
+    }
+ 
+    .brand__text strong {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.05em;
+    }
+ 
+    .brand__text span {
+      margin-top: 5px;
+      font-size: .65rem;
+      color: var(--muted-2);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+ 
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: .93rem;
+    }
+ 
+    .nav__links a {
+      position: relative;
+    }
+ 
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: right;
+      background: var(--cyan);
+      transition: transform .24s ease;
+    }
+ 
+    .nav__links a:hover {
+      color: var(--ink);
+    }
+ 
+    .nav__links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+ 
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 21px;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+      white-space: nowrap;
+    }
+ 
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+ 
+    .btn--primary {
+      background: linear-gradient(135deg, var(--orange), #ff7738);
+      box-shadow: 0 18px 48px rgba(255, 90, 31, .28);
+    }
+ 
+    .btn--cyan {
+      color: #031021;
+      background: linear-gradient(135deg, var(--cyan), #86f4ff);
+      box-shadow: 0 18px 48px rgba(20, 215, 255, .24);
+    }
+ 
+    .btn--whatsapp {
+      background: linear-gradient(135deg, #1ebe57, #25d366);
+      box-shadow: 0 18px 48px rgba(37, 211, 102, .3);
+    }
+ 
+    .btn--ghost {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(14px);
+    }
+ 
+    .btn--block {
+      width: 100%;
+    }
+ 
+    .mobile-button {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      color: var(--ink);
+      background: rgba(255,255,255,.08);
+    }
+ 
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      padding: 142px 0 80px;
+    }
+ 
+    .hero__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(0);
+      pointer-events: none;
+      z-index: -3;
+    }
+ 
+    .hero__orb--a {
+      width: 54vw;
+      height: 54vw;
+      left: -18vw;
+      top: -18vw;
+      background: radial-gradient(circle, rgba(123,69,255,.52), transparent 60%);
+    }
+ 
+    .hero__orb--b {
+      width: 42vw;
+      height: 42vw;
+      right: -12vw;
+      top: 11vh;
+      background: radial-gradient(circle, rgba(20,215,255,.32), transparent 62%);
+    }
+ 
+    .hero__orb--c {
+      width: 34vw;
+      height: 34vw;
+      right: 12vw;
+      bottom: -16vw;
+      background: radial-gradient(circle, rgba(255,90,31,.26), transparent 64%);
+    }
+ 
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+      gap: 46px;
+      align-items: center;
+    }
+ 
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: max-content;
+      max-width: 100%;
+      border-radius: 999px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      color: var(--ink);
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+      backdrop-filter: blur(14px);
+      font-weight: 900;
+      font-size: .88rem;
+    }
+ 
+    .hero__title {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(4rem, 9.2vw, 8.6rem);
+      line-height: .82;
+      letter-spacing: -0.08em;
+      margin: 0;
+    }
+ 
+    .hero__title .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: .07em;
+    }
+ 
+    .hero__title .line span {
+      display: block;
+    }
+ 
+    .gradient-word {
+      background: linear-gradient(90deg, var(--cyan), var(--yellow), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+ 
+    .hero__lead {
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      max-width: 650px;
+      margin: 26px 0 34px;
+    }
+ 
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+ 
+    .hero__proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: .94rem;
+    }
+ 
+    .proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.13);
+    }
+ 
+    .cinema-card {
+      position: relative;
+      min-height: 640px;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+ 
+    .portal {
+      position: absolute;
+      width: min(510px, 86vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 48% 48%, rgba(255,255,255,.11) 0 18%, transparent 19%),
+        conic-gradient(from 180deg, var(--cyan), var(--purple), var(--pink), var(--orange), var(--cyan));
+      filter: drop-shadow(0 34px 100px rgba(123,69,255,.35));
+      animation: spin 18s linear infinite;
+      opacity: .75;
+    }
+ 
+    .portal::after {
+      content: "";
+      position: absolute;
+      inset: 19px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(7,7,18,.24), #070712 66%);
+    }
+ 
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+ 
+    .floating-symbol {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 86px;
+      height: 86px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.17);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 30px 80px rgba(0,0,0,.25);
+      font-size: 2.2rem;
+      z-index: 4;
+    }
+ 
+    .floating-symbol--1 {
+      left: 2%;
+      top: 14%;
+    }
+ 
+    .floating-symbol--2 {
+      right: 3%;
+      top: 19%;
+    }
+ 
+    .floating-symbol--3 {
+      left: 0;
+      bottom: 15%;
+    }
+ 
+    .floating-symbol--4 {
+      right: 7%;
+      bottom: 10%;
+    }
+ 
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      border-block: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      padding: 19px 0;
+      color: var(--muted);
+    }
+ 
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      gap: 36px;
+      will-change: transform;
+    }
+ 
+    .marquee__track span {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+    }
+ 
+    .section {
+      position: relative;
+      padding: 126px 0;
+    }
+ 
+    .section__head {
+      max-width: 830px;
+      margin-bottom: 54px;
+    }
+ 
+    .section__kicker {
+      color: var(--cyan);
+      font-weight: 1000;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      margin: 0 0 12px;
+    }
+ 
+    .section__title {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2.7rem, 7vw, 6.2rem);
+      line-height: .86;
+      letter-spacing: -0.075em;
+      margin: 0;
+    }
+ 
+    .section__text {
+      color: var(--muted);
+      font-size: 1.11rem;
+      max-width: 700px;
+      margin: 22px 0 0;
+    }
+ 
+    .worlds {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(0,166,81,.28), transparent 28%),
+        radial-gradient(circle at 8% 78%, rgba(123,69,255,.22), transparent 34%);
+    }
+ 
+    .worlds__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      gap: 20px;
+    }
+ 
+    .world-card {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 26px 70px rgba(0,0,0,.18);
+      transform-origin: center bottom;
+    }
+ 
+    .world-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      opacity: .66;
+      background:
+        radial-gradient(circle at 70% 10%, var(--accent), transparent 30%),
+        radial-gradient(circle at 20% 88%, rgba(255,255,255,.12), transparent 30%);
+      z-index: -1;
+    }
+ 
+    .world-card__number {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255,255,255,.5);
+      font-weight: 900;
+      margin-bottom: 76px;
+    }
+ 
+    .world-card__icon {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 25px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: 2.2rem;
+    }
+ 
+    .world-card h3 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 2rem;
+      line-height: .95;
+      letter-spacing: -0.05em;
+      margin: 0 0 14px;
+    }
+ 
+    .world-card p {
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+ 
+    .world-card button.world-link {
+      color: var(--cyan);
+      font-weight: 900;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+ 
+    .story-strip {
+      padding: 120px 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, transparent, rgba(20,215,255,.06), transparent);
+    }
+ 
+    .story-frame {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 52px;
+      min-height: 75vh;
+    }
+ 
+    .story-frame + .story-frame {
+      margin-top: 88px;
+    }
+ 
+    .story-frame:nth-child(even) {
+      grid-template-columns: 1.1fr .9fr;
+    }
+ 
+    .story-frame:nth-child(even) .story-art {
+      order: -1;
+    }
+ 
+    .story-copy h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5.6rem);
+      line-height: .88;
+      letter-spacing: -0.075em;
+      margin: 0 0 22px;
+    }
+ 
+    .story-copy p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin: 0 0 30px;
+      max-width: 570px;
+    }
+ 
+    .story-art {
+      min-height: 500px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
+        radial-gradient(circle at 70% 20%, var(--accent), transparent 34%),
+        rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+ 
+    .story-art::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.11);
+    }
+ 
+    .story-art__glyph {
+      position: relative;
+      font-size: clamp(7rem, 19vw, 14rem);
+      line-height: 1;
+      filter: drop-shadow(0 30px 40px rgba(0,0,0,.32));
+    }
+ 
+    .events {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,90,31,.16), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.005));
+    }
+ 
+    .event-cinema {
+      position: relative;
+      min-height: 620px;
+      border-radius: 42px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255,201,40,.84), transparent 12%),
+        linear-gradient(130deg, #3bc2ff 0%, #2267ff 52%, #7b45ff 100%);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+ 
+    .event-cinema::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7,7,18,.9), rgba(7,7,18,.42) 42%, rgba(7,7,18,.08)),
+        url("data:image/svg+xml,%3Csvg width='140' height='110' viewBox='0 0 140 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.17' stroke-width='3'%3E%3Cpath d='M-20 70c28-38 64-38 92 0s60 38 88 0'/%3E%3Cpath d='M-20 26c28-38 64-38 92 0s60 38 88 0'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+ 
+    .event-content {
+      position: relative;
+      z-index: 2;
+      width: min(600px, 92%);
+      padding: 70px;
+    }
+ 
+    .event-content h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(3rem, 8vw, 7.2rem);
+      letter-spacing: -0.085em;
+      line-height: .8;
+      margin: 0 0 24px;
+    }
+ 
+    .event-content p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0 0 24px;
+    }
+ 
+    .event-details {
+      display: grid;
+      gap: 11px;
+      margin: 30px 0;
+    }
+ 
+    .event-details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      color: rgba(255,255,255,.82);
+    }
+ 
+    .event-details b {
+      color: var(--cyan);
+    }
+ 
+    .event-cloud {
+      position: absolute;
+      right: 7%;
+      bottom: 15%;
+      z-index: 1;
+      width: min(430px, 42vw);
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: var(--purple);
+      background: rgba(255,255,255,.93);
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2.2rem, 4.7vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      box-shadow: 0 28px 70px rgba(0,0,0,.22);
+    }
+ 
+    .event-cloud::before,
+    .event-cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      z-index: -1;
+    }
+ 
+    .event-cloud::before {
+      width: 150px;
+      height: 150px;
+      left: 16%;
+      top: -58px;
+    }
+ 
+    .event-cloud::after {
+      width: 190px;
+      height: 190px;
+      right: 15%;
+      top: -84px;
+    }
+ 
+    .event-badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: .82rem;
+      color: #fff3d6;
+      background: rgba(255,90,31,.22);
+      border: 1px solid rgba(255,201,40,.45);
+    }
+ 
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 22px;
+    }
+ 
+    .course-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 22px 60px rgba(0,0,0,.16);
+    }
+ 
+    .course-card__tag {
+      align-self: flex-start;
+      margin-bottom: 16px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: .76rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #031021;
+      background: linear-gradient(135deg, var(--cyan), #86f4ff);
+    }
+ 
+    .course-card h3 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 1.7rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin: 0 0 16px;
+    }
+ 
+    .course-card dl {
+      margin: 0 0 22px;
+      display: grid;
+      gap: 10px;
+    }
+ 
+    .course-card dl div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+      font-size: .95rem;
+    }
+ 
+    .course-card dt {
+      font-weight: 900;
+      color: var(--cyan);
+    }
+ 
+    .course-card dd {
+      margin: 0;
+      text-align: right;
+    }
+ 
+    .course-card .btn {
+      margin-top: auto;
+    }
+ 
+    .multiuse {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255,201,40,.16), transparent 30%),
+        radial-gradient(circle at 12% 85%, rgba(20,215,255,.16), transparent 32%);
+    }
+ 
+    .multiuse__grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 42px;
+      align-items: center;
+    }
+ 
+    .multiuse__panel {
+      position: relative;
+      min-height: 360px;
+      border-radius: 42px;
+      overflow: hidden;
+      padding: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(160deg, rgba(7,7,18,.16), rgba(7,7,18,.74)),
+        linear-gradient(130deg, var(--purple), #2267ff 60%, var(--cyan));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+    }
+ 
+    .multiuse__cap {
+      align-self: flex-start;
+      margin-bottom: auto;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #051021;
+      background: rgba(255,255,255,.92);
+    }
+ 
+    .multiuse__panel h3 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: .95;
+      letter-spacing: -0.05em;
+      margin: 18px 0 10px;
+    }
+ 
+    .multiuse__panel p {
+      color: rgba(255,255,255,.86);
+      margin: 0;
+    }
+ 
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+    }
+ 
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .95rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+ 
+    .practical {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(0,166,81,.18), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(123,69,255,.2), transparent 34%);
+    }
+ 
+    .practical__grid {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 42px;
+      align-items: center;
+    }
+ 
+    .practical-card {
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: var(--shadow);
+    }
+ 
+    .practical-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 18px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+ 
+    .practical-item + .practical-item {
+      margin-top: 12px;
+    }
+ 
+    .practical-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--accent), rgba(255,255,255,.2));
+    }
+ 
+    .practical-item h3 {
+      margin: 0 0 6px;
+      letter-spacing: -0.03em;
+    }
+ 
+    .practical-item p {
+      color: var(--muted);
+      margin: 0;
+    }
+ 
+    .school-cta {
+      min-height: 76vh;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(rgba(7,7,18,.78), rgba(7,7,18,.78)),
+        radial-gradient(circle at 22% 30%, rgba(255,90,31,.30), transparent 26%),
+        radial-gradient(circle at 72% 60%, rgba(20,215,255,.22), transparent 30%);
+    }
+ 
+    .school-cta__box {
+      width: min(1030px, 100%);
+      text-align: center;
+      padding: clamp(42px, 8vw, 86px);
+      border-radius: 46px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .school-cta__box::before {
+      content: "y = mx + b   ·   Δx   ·   f(x)";
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translateX(-50%) rotate(-2deg);
+      color: rgba(255,255,255,.08);
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2rem, 8vw, 7rem);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+ 
+    .school-cta h2 {
+      position: relative;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .84;
+      letter-spacing: -0.08em;
+      margin: 0 0 24px;
+    }
+ 
+    .school-cta p {
+      position: relative;
+      color: var(--muted);
+      max-width: 710px;
+      margin: 0 auto 30px;
+      font-size: 1.14rem;
+    }
+ 
+    .testimonials {
+      background: linear-gradient(180deg, rgba(207,194,243,.12), rgba(255,90,31,.08));
+      overflow: hidden;
+    }
+ 
+    .testimonial-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      will-change: transform;
+    }
+ 
+    .quote {
+      width: min(430px, 82vw);
+      min-height: 310px;
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+    }
+ 
+    .quote__stars {
+      color: var(--yellow);
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+ 
+    .quote p {
+      color: rgba(255,255,255,.76);
+      font-size: 1.05rem;
+      margin: 0 0 30px;
+    }
+ 
+    .quote b {
+      color: var(--ink);
+    }
+ 
+    .partners {
+      padding: 100px 0;
+      background: var(--orange);
+      color: white;
+    }
+ 
+    .partners__grid {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 42px;
+      align-items: center;
+    }
+ 
+    .partners h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2.7rem, 6vw, 5.6rem);
+      line-height: .85;
+      letter-spacing: -0.075em;
+      margin: 0 0 18px;
+    }
+ 
+    .partners p {
+      color: rgba(255,255,255,.8);
+      margin: 0;
+    }
+ 
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+ 
+    .logo {
+      min-height: 110px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      color: #101020;
+      background: white;
+      font-weight: 1000;
+      text-align: center;
+      padding: 18px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.13);
+    }
+ 
+    .footer {
+      position: relative;
+      padding: 115px 0 36px;
+      background:
+        radial-gradient(circle at 22% 0%, rgba(123,69,255,.26), transparent 32%),
+        #05050d;
+    }
+ 
+    .footer__grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 44px;
+      align-items: start;
+    }
+ 
+    .footer h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      line-height: .84;
+      letter-spacing: -0.08em;
+      margin: 20px 0 24px;
+    }
+ 
+    .footer p {
+      color: var(--muted);
+      max-width: 520px;
+    }
+ 
+    .contact-info {
+      display: grid;
+      gap: 12px;
+      margin-top: 32px;
+      color: rgba(255,255,255,.82);
+      font-weight: 700;
+    }
+ 
+    .contact-info a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+ 
+    .contact-info a:hover {
+      transform: translateX(4px);
+      border-color: rgba(20,215,255,.5);
+      background: rgba(255,255,255,.1);
+    }
+ 
+    .contact-form {
+      padding: clamp(22px, 4vw, 38px);
+      border-radius: 34px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+    }
+ 
+    /* Selector de tipo de envío */
+    .form-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      background: rgba(5,5,13,.5);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+ 
+    .form-tab {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 12px;
+      font-weight: 900;
+      font-size: .92rem;
+      cursor: pointer;
+      color: var(--muted);
+      background: transparent;
+      transition: color .2s ease, background .25s ease, box-shadow .25s ease;
+    }
+ 
+    .form-tab[aria-selected="true"] {
+      color: #031021;
+      background: linear-gradient(135deg, var(--cyan), #86f4ff);
+      box-shadow: 0 12px 30px rgba(20,215,255,.28);
+    }
+ 
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+ 
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+ 
+    .field label {
+      color: rgba(255,255,255,.78);
+      font-size: .92rem;
+      font-weight: 900;
+    }
+ 
+    .req {
+      color: var(--orange);
+    }
+ 
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 18px;
+      padding: 15px 16px;
+      color: var(--ink);
+      background: rgba(5,5,13,.62);
+      outline: 0;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+ 
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(20,215,255,.8);
+      box-shadow: 0 0 0 4px rgba(20,215,255,.12);
+    }
+ 
+    .field select option {
+      background: #0d1022;
+      color: var(--ink);
+    }
+ 
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+ 
+    /* Bloque de campos solo para reserva de grupos */
+    .group-only {
+      display: none;
+    }
+ 
+    .group-only.is-active {
+      display: block;
+      animation: fadeSlide .35s ease;
+    }
+ 
+    .general-only.is-hidden {
+      display: none;
+    }
+ 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .subblock {
+      margin: 4px 0 18px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(20,215,255,.05);
+      border: 1px dashed rgba(20,215,255,.3);
+    }
+ 
+    .subblock__title {
+      margin: 0 0 14px;
+      font-weight: 900;
+      color: var(--cyan);
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+ 
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+ 
+    .chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: .9rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.13);
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+    }
+ 
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+ 
+    .chip:has(input:checked) {
+      color: #031021;
+      background: linear-gradient(135deg, var(--cyan), #86f4ff);
+      border-color: transparent;
+    }
+ 
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 4px 0 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+ 
+    .check input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex: 0 0 auto;
+    }
+ 
+    .form-note {
+      margin: 14px 0 0;
+      color: var(--muted-2);
+      font-size: .9rem;
+    }
+ 
+    .form-reply {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .85rem;
+      color: #b9ffd4;
+      background: rgba(37,211,102,.12);
+      border: 1px solid rgba(37,211,102,.3);
+    }
+ 
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 52px;
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255,255,255,.48);
+      font-size: .92rem;
+    }
+ 
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 75;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px 14px 14px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 900;
+      background: linear-gradient(135deg, #1ebe57, var(--whatsapp));
+      box-shadow: 0 22px 70px rgba(37,197,94,.4);
+      animation: waPulse 2.6s ease-in-out infinite;
+    }
+ 
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+    }
+ 
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 22px 70px rgba(37,197,94,.4); }
+      50% { box-shadow: 0 22px 90px rgba(37,197,94,.65); }
+    }
+ 
+    .cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 90;
+      background: rgba(20, 215, 255, .2);
+      filter: blur(8px);
+      transform: translate(-50%, -50%);
+    }
+ 
+ 
+    /* Íconos kawaii (SVG inline) ciencia · arte · tecnología */
+ 
+    .kawaii-icons {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      gap: clamp(8px, 1.8vw, 22px);
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: nowrap;
+      padding: 22px;
+      width: 760px;
+      max-width: 132%;
+      transform: translateZ(70px) scale(.82);
+      transform-origin: center center;
+    }
+ 
+    .icon-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+ 
+    .icon-card .art-svg {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      filter: drop-shadow(0 22px 40px rgba(0,0,0,.32));
+    }
+ 
+    .icon-card h2 {
+      margin-top: 6px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 0 rgba(0,0,0,.18);
+    }
+ 
+    .science h2 { color: #6bcf75; }
+    .art h2 { color: #ff7cac; }
+    .tech h2 { color: #55aeea; }
+ 
+    @keyframes kawaiiFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.6deg); }
+    }
+ 
+    .icon-card { animation: kawaiiFloat 5s ease-in-out infinite; }
+    .icon-card:nth-child(2) { animation-delay: -1s; }
+    .icon-card:nth-child(3) { animation-delay: -1.9s; }
+ 
+    @media (max-width: 1080px) {
+      .nav__links {
+        display: none;
+      }
+ 
+      .mobile-button {
+        display: inline-grid;
+        place-items: center;
+      }
+ 
+      .hero__grid,
+      .story-frame,
+      .story-frame:nth-child(even),
+      .practical__grid,
+      .partners__grid,
+      .multiuse__grid,
+      .footer__grid {
+        grid-template-columns: 1fr;
+      }
+ 
+      .multiuse__panel {
+        order: -1;
+        min-height: 280px;
+      }
+ 
+      .story-frame:nth-child(even) .story-art {
+        order: 0;
+      }
+ 
+      .cinema-card {
+        min-height: 520px;
+      }
+ 
+      .kawaii-icons {
+        flex-wrap: nowrap;
+        width: 100%;
+        max-width: 560px;
+        gap: 6px;
+        padding: 16px;
+        transform: translateZ(40px) scale(1);
+      }
+ 
+      .worlds__grid {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+      }
+ 
+      .event-cloud {
+        opacity: .42;
+        width: 440px;
+        right: -40px;
+        bottom: 30px;
+      }
+    }
+ 
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 28px, var(--container));
+      }
+ 
+      .site-header,
+      .nav {
+        height: 72px;
+      }
+ 
+      .brand__text span {
+        display: none;
+      }
+ 
+      .hero {
+        padding-top: 112px;
+      }
+ 
+      .hero__grid {
+        gap: 20px;
+      }
+ 
+      .hero__title {
+        font-size: clamp(3.55rem, 17vw, 5.2rem);
+      }
+ 
+      .hero__lead {
+        margin-top: 18px;
+      }
+ 
+      .hero__actions,
+      .footer .hero__actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+ 
+      .hero__actions .btn,
+      .footer .hero__actions .btn {
+        width: 100%;
+      }
+ 
+      .cinema-card {
+        min-height: 520px;
+      }
+ 
+      .kawaii-icons {
+        width: 100%;
+        max-width: 420px;
+        gap: 2px;
+        padding: 10px;
+        transform: translateZ(20px) scale(1);
+      }
+ 
+      .icon-card h2 {
+        font-size: 14px;
+        letter-spacing: .5px;
+      }
+ 
+      .portal {
+        width: 86vw;
+      }
+ 
+      .floating-symbol {
+        width: 64px;
+        height: 64px;
+        border-radius: 21px;
+        font-size: 1.7rem;
+      }
+ 
+      .section {
+        padding: 88px 0;
+      }
+ 
+      .section__title {
+        font-size: clamp(2.8rem, 14vw, 4.4rem);
+      }
+ 
+      .worlds__grid,
+      .courses-grid,
+      .feature-list,
+      .logo-grid {
+        grid-template-columns: 1fr;
+      }
+ 
+      .world-card {
+        min-height: 340px;
+      }
+ 
+      .story-frame {
+        min-height: auto;
+        gap: 28px;
+      }
+ 
+      .story-art {
+        min-height: 330px;
+      }
+ 
+      .event-cinema {
+        min-height: auto;
+      }
+ 
+      .event-content {
+        padding: 38px 24px 220px;
+        width: 100%;
+      }
+ 
+      .event-details div {
+        display: grid;
+      }
+ 
+      .event-cloud {
+        opacity: .9;
+        width: 330px;
+        min-height: 140px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: 36px;
+      }
+ 
+      .practical-item {
+        grid-template-columns: 1fr;
+      }
+ 
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+ 
+      .footer {
+        padding-top: 86px;
+      }
+ 
+      .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 14px;
+      }
+ 
+      .whatsapp-float span {
+        display: none;
+      }
+ 
+      .cursor-glow {
+        display: none;
+      }
+    }
+ 
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* Instagram / Comunidad */
+
+.social-feed {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 79, 182, .14), transparent 28%),
+    radial-gradient(circle at 86% 64%, rgba(20, 215, 255, .14), transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.055));
+}
+
+.social-feed__head {
+  max-width: 900px;
+}
+
+.social-feed__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 42px;
+  padding: clamp(18px, 3vw, 34px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: var(--shadow);
+}
+
+.social-feed__glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -120px;
+  top: -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 90, 31, .28), transparent 66%);
+  pointer-events: none;
+}
+
+.social-feed__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.social-feed__label {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #b9ffd4;
+  background: rgba(37, 211, 102, .12);
+  border: 1px solid rgba(37, 211, 102, .3);
+  font-weight: 900;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.social-feed__top h3 {
+  margin: 0;
+  max-width: 620px;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(1.7rem, 4vw, 3.4rem);
+  line-height: .92;
+  letter-spacing: -0.06em;
+}
+
+.social-feed__btn {
+  flex: 0 0 auto;
+}
+
+.social-feed__embed {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  min-height: 520px;
+  border-radius: 30px;
+  padding: clamp(12px, 2vw, 20px);
+  background:
+    linear-gradient(135deg, rgba(5,5,13,.74), rgba(13,16,34,.72)),
+    rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.social-feed__embed::before {
+  content: "Cargando momentos de Instagram...";
+  position: absolute;
+  inset: 20px;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  color: var(--muted-2);
+  font-weight: 800;
+  background:
+    linear-gradient(90deg, transparent, rgba(255,255,255,.055), transparent),
+    rgba(255,255,255,.035);
+  background-size: 220% 100%;
+  animation: socialSkeleton 1.8s ease-in-out infinite;
+}
+
+.social-feed__embed .embedsocial-hashtag {
+  position: relative;
+  z-index: 1;
+  min-height: 480px;
+}
+
+.social-feed__embed iframe {
+  border-radius: 22px !important;
+}
+
+@keyframes socialSkeleton {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+@media (max-width: 700px) {
+  .social-feed__frame {
+    border-radius: 30px;
+  }
+
+  .social-feed__top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .social-feed__btn {
+    width: 100%;
+  }
+
+  .social-feed__embed {
+    min-height: 460px;
+    border-radius: 24px;
+  }
+
+  .social-feed__embed .embedsocial-hashtag {
+    min-height: 430px;
+  }
+}
+  </style>
+</head>
+ 
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+ 
+  <div class="loader" aria-label="Cargando sitio">
+    <div class="loader__inner">
+      <div class="loader__mark">✦</div>
+      <p class="loader__text">Preparando la aventura</p>
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+    </div>
+  </div>
+ 
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Explora Panamá">
+        <span class="brand__mark">✦</span>
+        <span class="brand__text">
+          <strong>EXPLORA</strong>
+          <span>Ciencia · Arte · Aventura</span>
+        </span>
+      </a>
+ 
+      <nav class="nav__links" aria-label="Navegación principal">
+        <a href="#mundos">Mundos</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#visita">Visítanos</a>
+        <a href="#escuelas">Escuelas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+ 
+      <a class="btn btn--whatsapp" data-form="general" href="#contacto">💬 Agendar visita</a>
+      <button class="mobile-button" type="button" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+ 
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero__orb hero__orb--a"></div>
+      <div class="hero__orb hero__orb--b"></div>
+      <div class="hero__orb hero__orb--c"></div>
+ 
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="kicker">📍 Centro de Ciencias, Arte y Tecnología · Condado del Rey, Panamá</div>
+ 
+          <h1 class="hero__title" aria-label="Donde la curiosidad se convierte en aventura">
+            <span class="line"><span>Donde la</span></span>
+            <span class="line"><span>curiosidad</span></span>
+            <span class="line"><span>se vuelve <b class="gradient-word">aventura</b></span></span>
+          </h1>
+ 
+          <p class="hero__lead">
+            Un espacio donde los niños, niñas y jóvenes aprenden jugando:
+            ciencia, arte, tecnología y naturaleza en cerca de 70 exhibiciones
+            interactivas, con recorrido guiado y talleres para familias, colegios y grupos.
+          </p>
+ 
+          <div class="hero__actions">
+            <a class="btn btn--primary" data-form="general" href="#contacto" aria-label="Planificar mi visita a Explora Panamá">Planificar visita</a>
+            <a class="btn btn--whatsapp" data-wa="Hola Explora Panamá 👋 Quiero información para visitarlos con mi familia. ¿Me ayudan a planificar la visita?" aria-label="Escribir a Explora Panamá por WhatsApp">💬 Escribir por WhatsApp</a>
+            <a class="btn btn--ghost" href="https://maps.app.goo.gl/ZnhQaKEtCWXQDGP29" target="_blank" rel="noreferrer" aria-label="Ver ubicación de Explora Panamá en Google Maps">📍 Cómo llegar</a>
+          </div>
+ 
+          <div class="hero__proof">
+            <span class="proof-pill">🔬 ~70 exhibiciones</span>
+            <span class="proof-pill">🧭 Recorrido guiado</span>
+            <span class="proof-pill">🏫 Giras escolares</span>
+          </div>
+        </div>
+ 
+        <div class="cinema-card" aria-hidden="true">
+          <div class="portal"></div>
+          <div class="floating-symbol floating-symbol--1">🦋</div>
+          <div class="floating-symbol floating-symbol--2">⚗️</div>
+          <div class="floating-symbol floating-symbol--3">🌱</div>
+          <div class="floating-symbol floating-symbol--4">🤖</div>
+          <section class="kawaii-icons" aria-label="Ciencia, Arte y Tecnología">
+            <!-- CIENCIA -->
+            <div class="icon-card science">
+              <svg class="art-svg" role="img" aria-label="Ícono de ciencia: matraz kawaii con líquido verde" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="glassC" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f4fbff"/>
+                    <stop offset="1" stop-color="#dff1fb"/>
+                  </linearGradient>
+                  <linearGradient id="liqC" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#bdf07e"/>
+                    <stop offset="1" stop-color="#8ed24f"/>
+                  </linearGradient>
+                </defs>
+                <g transform="translate(48,92) rotate(-18)" fill="none" stroke="#3a3a4a" stroke-width="3">
+                  <ellipse rx="26" ry="11"/>
+                  <ellipse rx="26" ry="11" transform="rotate(60)"/>
+                  <ellipse rx="26" ry="11" transform="rotate(-60)"/>
+                </g>
+                <circle cx="48" cy="92" r="6" fill="#ff7a1a" stroke="#3a3a4a" stroke-width="2.5"/>
+                <circle cx="74" cy="86" r="4" fill="#8ed24f" stroke="#3a3a4a" stroke-width="2"/>
+                <circle cx="24" cy="104" r="4" fill="#8ed24f" stroke="#3a3a4a" stroke-width="2"/>
+                <g stroke="#2b2b38" stroke-width="4">
+                  <circle cx="176" cy="74" r="15" fill="#bdf07e"/>
+                  <circle cx="196" cy="104" r="11" fill="#bdf07e"/>
+                  <circle cx="172" cy="116" r="8" fill="#bdf07e"/>
+                </g>
+                <circle cx="171" cy="69" r="4" fill="#fff" opacity=".85"/>
+                <circle cx="192" cy="100" r="3" fill="#fff" opacity=".85"/>
+                <path d="M96 60 V120 L52 232 Q47 250 66 250 H174 Q193 250 188 232 L144 120 V60 Z" fill="url(#glassC)" stroke="#2b2b38" stroke-width="6" stroke-linejoin="round"/>
+                <rect x="88" y="48" width="64" height="16" rx="8" fill="url(#glassC)" stroke="#2b2b38" stroke-width="6"/>
+                <path d="M81 150 Q100 158 120 150 T159 150 L180 230 Q183 244 169 244 H71 Q57 244 60 230 Z" fill="url(#liqC)" stroke="#2b2b38" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M88 160 Q104 166 118 161" fill="none" stroke="#e7ffc7" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+                <path d="M104 70 V120" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+                <path d="M100 132 L84 168" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+                <g>
+                  <ellipse cx="105" cy="200" rx="9" ry="12" fill="#1c1c28"/>
+                  <ellipse cx="139" cy="200" rx="9" ry="12" fill="#1c1c28"/>
+                  <circle cx="102" cy="195" r="3.2" fill="#fff"/>
+                  <circle cx="136" cy="195" r="3.2" fill="#fff"/>
+                  <ellipse cx="92" cy="214" rx="8" ry="5" fill="#ff9bbb" opacity=".85"/>
+                  <ellipse cx="152" cy="214" rx="8" ry="5" fill="#ff9bbb" opacity=".85"/>
+                  <path d="M114 212 Q122 220 130 212" fill="none" stroke="#1c1c28" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <h2>CIENCIA</h2>
+            </div>
+ 
+            <!-- ARTE -->
+            <div class="icon-card art">
+              <svg class="art-svg" role="img" aria-label="Ícono de arte: paleta de pintura kawaii con brocha" viewBox="0 0 270 270" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="palG" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff0d4"/>
+                    <stop offset="1" stop-color="#f6e2bc"/>
+                  </linearGradient>
+                </defs>
+                <path d="M222 50 C222 40 234 36 240 44 C246 36 258 40 258 50 C258 62 240 72 240 72 C240 72 222 62 222 50 Z" fill="#ff9ec4" stroke="#2b2b38" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="230" cy="48" r="3" fill="#fff" opacity=".8"/>
+                <path d="M40 122 C40 66 88 36 134 40 C192 45 220 88 210 128 C204 152 174 152 164 170 C156 184 168 198 156 212 C142 228 92 226 66 208 C46 194 40 162 40 122 Z" fill="url(#palG)" stroke="#2b2b38" stroke-width="6" stroke-linejoin="round"/>
+                <ellipse cx="148" cy="180" rx="14" ry="17" fill="#e9d9b8" stroke="#2b2b38" stroke-width="5"/>
+                <g stroke="#2b2b38" stroke-width="3">
+                  <circle cx="104" cy="68" r="17" fill="#ffc83d"/>
+                  <circle cx="154" cy="76" r="17" fill="#ff85b6"/>
+                  <circle cx="70" cy="108" r="15" fill="#a06bff"/>
+                  <circle cx="68" cy="152" r="15" fill="#3db5e8"/>
+                  <circle cx="90" cy="190" r="14" fill="#3db5e8"/>
+                </g>
+                <circle cx="99" cy="63" r="4" fill="#fff" opacity=".8"/>
+                <circle cx="149" cy="71" r="4" fill="#fff" opacity=".8"/>
+                <g>
+                  <ellipse cx="112" cy="140" rx="9" ry="12" fill="#1c1c28"/>
+                  <ellipse cx="146" cy="140" rx="9" ry="12" fill="#1c1c28"/>
+                  <circle cx="109" cy="135" r="3.2" fill="#fff"/>
+                  <circle cx="143" cy="135" r="3.2" fill="#fff"/>
+                  <ellipse cx="99" cy="155" rx="8" ry="5" fill="#ff9bbb" opacity=".85"/>
+                  <ellipse cx="159" cy="155" rx="8" ry="5" fill="#ff9bbb" opacity=".85"/>
+                  <path d="M120 154 Q129 166 138 154 Q129 161 120 154 Z" fill="#c0392b" stroke="#1c1c28" stroke-width="3.5" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(196,150) rotate(34)">
+                  <rect x="-12" y="-4" width="24" height="118" rx="11" fill="#ff5fa0" stroke="#2b2b38" stroke-width="4.5"/>
+                  <path d="M-12 8 V104" stroke="#ffffff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+                  <rect x="-12" y="-28" width="24" height="26" rx="5" fill="#d3d7de" stroke="#2b2b38" stroke-width="4.5"/>
+                  <path d="M-12 -28 Q0 -64 12 -28 Z" fill="#c98a4e" stroke="#2b2b38" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M0 -58 V-30" stroke="#a06a34" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <h2>ARTE</h2>
+            </div>
+ 
+            <!-- TECNOLOGÍA -->
+            <div class="icon-card tech">
+              <svg class="art-svg" role="img" aria-label="Ícono de tecnología: laptop kawaii con señal wifi" viewBox="0 0 270 250" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="scrG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e2f6ff"/>
+                    <stop offset="1" stop-color="#c4ecff"/>
+                  </linearGradient>
+                  <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#b9b6c4"/>
+                    <stop offset="1" stop-color="#9a96a8"/>
+                  </linearGradient>
+                </defs>
+                <g transform="translate(135,40)" fill="none" stroke="#5bb8ef" stroke-width="7" stroke-linecap="round">
+                  <path d="M-34 6 A34 34 0 0 1 34 6"/>
+                  <path d="M-21 18 A21 21 0 0 1 21 18"/>
+                </g>
+                <circle cx="135" cy="58" r="5.5" fill="#5bb8ef"/>
+                <g fill="#ffd23d" stroke="#2b2b38" stroke-width="2.5" stroke-linejoin="round">
+                  <path d="M236 70 q5 13 18 18 q-13 5 -18 18 q-5 -13 -18 -18 q13 -5 18 -18 Z"/>
+                  <path d="M34 120 q4 10 14 14 q-10 4 -14 14 q-4 -10 -14 -14 q10 -4 14 -14 Z"/>
+                </g>
+                <rect x="62" y="74" width="146" height="104" rx="16" fill="url(#bodyG)" stroke="#2b2b38" stroke-width="6"/>
+                <rect x="76" y="86" width="118" height="80" rx="9" fill="url(#scrG)" stroke="#2b2b38" stroke-width="4"/>
+                <path d="M86 94 L110 94 L92 132 L86 132 Z" fill="#ffffff" opacity=".5"/>
+                <g>
+                  <ellipse cx="118" cy="122" rx="8.5" ry="11.5" fill="#1c1c28"/>
+                  <ellipse cx="152" cy="122" rx="8.5" ry="11.5" fill="#1c1c28"/>
+                  <circle cx="115" cy="117" r="3" fill="#fff"/>
+                  <circle cx="149" cy="117" r="3" fill="#fff"/>
+                  <ellipse cx="106" cy="136" rx="7.5" ry="4.5" fill="#ff9bbb" opacity=".85"/>
+                  <ellipse cx="164" cy="136" rx="7.5" ry="4.5" fill="#ff9bbb" opacity=".85"/>
+                  <path d="M126 134 Q135 143 144 134" fill="none" stroke="#1c1c28" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <path d="M44 178 H226 L246 214 Q249 224 238 224 H32 Q21 224 24 214 Z" fill="url(#bodyG)" stroke="#2b2b38" stroke-width="6" stroke-linejoin="round"/>
+                <g stroke="#2b2b38" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+                  <line x1="64" y1="192" x2="206" y2="192"/>
+                  <line x1="60" y1="202" x2="210" y2="202"/>
+                </g>
+                <rect x="112" y="210" width="46" height="8" rx="4" fill="#7f7c8c" stroke="#2b2b38" stroke-width="2.4"/>
+              </svg>
+              <h2>TECNOLOGÍA</h2>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="marquee" aria-label="Experiencias destacadas">
+      <div class="marquee__track">
+        <span>CIENCIA REAL</span>
+        <span>CREATIVIDAD SIN LÍMITES</span>
+        <span>ROBÓTICA</span>
+        <span>NATURALEZA</span>
+        <span>GIRAS ESCOLARES</span>
+        <span>CURSOS Y EVENTOS</span>
+        <span>CIENCIA REAL</span>
+        <span>CREATIVIDAD SIN LÍMITES</span>
+        <span>ROBÓTICA</span>
+        <span>NATURALEZA</span>
+        <span>GIRAS ESCOLARES</span>
+        <span>CURSOS Y EVENTOS</span>
+      </div>
+    </section>
+ 
+    <section class="section worlds" id="mundos">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker">Lo que vas a explorar</p>
+          <h2 class="section__title">Cuatro mundos. Infinitas preguntas.</h2>
+          <p class="section__text">
+            La landing está pensada como una película: cada bloque revela una escena,
+            una emoción y una razón clara para reservar.
+          </p>
+        </div>
+ 
+        <div class="worlds__grid">
+          <article class="world-card" style="--accent: rgba(255,201,40,.42);">
+            <div class="world-card__number">
+              <span>01</span>
+              <span class="world-card__icon">⚛</span>
+            </div>
+            <h3>Ciencia y experimentación</h3>
+            <p>Explora conceptos de física, química y biología a través de actividades interactivas, laboratorio y exhibiciones diseñadas para despertar preguntas.</p>
+            <button class="world-link" type="button" data-wa="Hola Explora Panamá 👋 Me interesa la experiencia de *Ciencia y experimentación* (laboratorio, física, química y biología). ¿Me dan más información y disponibilidad para visitarlos?">Explorar experiencia →</button>
+          </article>
+ 
+          <article class="world-card" style="--accent: rgba(255,79,182,.38);">
+            <div class="world-card__number">
+              <span>02</span>
+              <span class="world-card__icon">✺</span>
+            </div>
+            <h3>Arte y creatividad</h3>
+            <p>Actividades para imaginar, crear, observar y expresarse usando color, diseño, comunicación y pensamiento creativo.</p>
+            <button class="world-link" type="button" data-wa="Hola Explora Panamá 👋 Me interesa la experiencia de *Arte y creatividad*. ¿Me dan más información y disponibilidad?">Explorar experiencia →</button>
+          </article>
+ 
+          <article class="world-card" style="--accent: rgba(123,69,255,.44);">
+            <div class="world-card__number">
+              <span>03</span>
+              <span class="world-card__icon">🤖</span>
+            </div>
+            <h3>Tecnología y robótica</h3>
+            <p>Experiencias para acercarse a la robótica, la programación, la lógica y el pensamiento STEAM de forma divertida.</p>
+            <button class="world-link" type="button" data-wa="Hola Explora Panamá 👋 Me interesa la experiencia de *Tecnología y robótica* (robótica, programación y pensamiento STEAM). ¿Me dan más información y disponibilidad?">Explorar experiencia →</button>
+          </article>
+ 
+          <article class="world-card" style="--accent: rgba(0,166,81,.44);">
+            <div class="world-card__number">
+              <span>04</span>
+              <span class="world-card__icon">🍃</span>
+            </div>
+            <h3>Naturaleza y ambiente</h3>
+            <p>Un recorrido por el Sendero Ecológico y espacios que conectan a los visitantes con la fauna, la flora y el ambiente.</p>
+            <button class="world-link" type="button" data-wa="Hola Explora Panamá 👋 Me interesa la experiencia de *Naturaleza y ambiente* (Sendero Ecológico). ¿Me dan más información y disponibilidad?">Explorar experiencia →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="story-strip">
+      <div class="container">
+        <article class="story-frame" style="--accent: rgba(20,215,255,.34);">
+          <div class="story-copy reveal">
+            <p class="section__kicker">25 años de enseñanza</p>
+            <h2>Aprender tocando, probando y descubriendo.</h2>
+            <p>
+              Cada estación está diseñada para que el niño sea protagonista:
+              no mira una explicación, entra en una aventura.
+            </p>
+            <a class="btn btn--cyan" data-form="general" href="#contacto">Quiero planificar una visita</a>
+          </div>
+          <div class="story-art parallax-card">
+            <div class="story-art__glyph">🔬</div>
+          </div>
+        </article>
+ 
+        <article class="story-frame" style="--accent: rgba(255,90,31,.34);">
+          <div class="story-copy reveal">
+            <p class="section__kicker">donde los niños aprenden jugando.</p>
+            <h2>Una experiencia para familias, grupos y colegios.</h2>
+            <p>
+              La reserva puede adaptarse al tamaño del grupo y al objetivo:
+              visita familiar, actividad escolar, sala de conferencia o evento especial.
+            </p>
+            <a class="btn btn--primary" data-form="grupos" href="#contacto">Reservar grupo</a>
+          </div>
+          <div class="story-art parallax-card">
+            <div class="story-art__glyph">🧭</div>
+          </div>
+        </article>
+      </div>
+    </section>
+ 
+    <section class="section events" id="eventos">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker">Programación educativa</p>
+          <h2 class="section__title">Próximos cursos 2027</h2>
+          <p class="section__text">
+            Estamos preparando nuevas experiencias de ciencia, arte, tecnología y
+            naturaleza para niños y jóvenes. Las fechas son estimadas y estarán
+            sujetas a confirmación.
+          </p>
+        </div>
+ 
+        <article class="event-cinema">
+          <div class="event-content">
+            <span class="event-badge">📅 Fecha estimada · sujeta a confirmación</span>
+            <p class="section__kicker">Curso estrella</p>
+            <h2>Explora Camp 2027</h2>
+            <p>Una aventura de ciencia, creatividad, juegos y exploración para niños de 5 a 12 años.</p>
+ 
+            <div class="event-details">
+              <div><b>Fecha estimada</b><span>Enero – Febrero 2027</span></div>
+              <div><b>Edades</b><span>5 – 12 años</span></div>
+              <div><b>Enfoque</b><span>Ciencia, creatividad y juego</span></div>
+            </div>
+ 
+            <a class="btn btn--primary" data-wa="Hola Explora Panamá 👋 Quiero *consultar disponibilidad* para *Explora Camp 2027* (fecha estimada enero–febrero 2027, edades 5–12). ¿Me indican cómo apartar el cupo cuando se confirme?" aria-label="Consultar disponibilidad de Explora Camp 2027 por WhatsApp">Consultar disponibilidad</a>
+          </div>
+ 
+          <div class="event-cloud" aria-hidden="true">Camp 2027</div>
+        </article>
+ 
+        <div class="courses-grid">
+          <article class="course-card reveal">
+            <span class="course-card__tag">Tecnología</span>
+            <h3>Robótica para mentes curiosas</h3>
+            <dl>
+              <div><dt>Fecha estimada</dt><dd>Temporada 2027</dd></div>
+              <div><dt>Edades</dt><dd>Por confirmar</dd></div>
+              <div><dt>Enfoque</dt><dd>Robótica, lógica y construcción</dd></div>
+            </dl>
+            <a class="btn btn--cyan" data-wa="Hola Explora Panamá 👋 *Quiero información* sobre el curso *Robótica para mentes curiosas* (temporada 2027). ¿Me avisan cuando confirmen fechas y edades?" aria-label="Pedir información del curso de robótica por WhatsApp">Quiero información</a>
+          </article>
+ 
+          <article class="course-card reveal">
+            <span class="course-card__tag">Arte · Ciencia · Naturaleza</span>
+            <h3>Arte, ciencia y naturaleza</h3>
+            <dl>
+              <div><dt>Fecha estimada</dt><dd>Vacaciones 2027</dd></div>
+              <div><dt>Edades</dt><dd>Por confirmar</dd></div>
+              <div><dt>Enfoque</dt><dd>Creatividad, experimentos y ambiente</dd></div>
+            </dl>
+            <a class="btn btn--whatsapp" data-wa="Hola Explora Panamá 👋 *Avísenme por WhatsApp* cuando abran el curso *Arte, ciencia y naturaleza* (vacaciones 2027). Quiero recibir la información apenas se confirme." aria-label="Pedir aviso del curso de arte, ciencia y naturaleza por WhatsApp">Avisarme por WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="section practical" id="visita">
+      <div class="container practical__grid">
+        <div class="section__head reveal">
+          <p class="section__kicker">Todo lo que necesitas saber</p>
+          <h2 class="section__title">Prepara tu aventura</h2>
+          <p class="section__text">
+            Cerca de 70 exhibiciones interactivas con recorrido guiado, en un espacio
+            seguro y diseñado para que los niños aprendan jugando. Aquí tienes los
+            datos clave antes de tu visita.
+          </p>
+ 
+          <div class="hero__actions">
+            <a class="btn btn--cyan" href="https://maps.app.goo.gl/ZnhQaKEtCWXQDGP29" target="_blank" rel="noreferrer" aria-label="Ver ubicación en Google Maps">📍 ¿Cómo llegar?</a>
+            <a class="btn btn--whatsapp" data-wa="Hola Explora Panamá 👋 Tengo una consulta sobre horarios, precios y cómo llegar. ¿Me ayudan?" aria-label="Consultar por WhatsApp">💬 Consultar por WhatsApp</a>
+          </div>
+        </div>
+ 
+        <div class="practical-card">
+          <div class="practical-item" style="--accent: var(--orange);">
+            <div class="practical-icon">📍</div>
+            <div>
+              <h3>¿Dónde estamos?</h3>
+              <p>Ave. Federico Guardia, frente a Urbanización Condado del Rey. Contamos con estacionamiento para tu visita.</p>
+            </div>
+          </div>
+ 
+          <div class="practical-item" style="--accent: var(--purple);">
+            <div class="practical-icon">⏰</div>
+            <div>
+              <h3>Horarios de exploración</h3>
+              <p>Martes a viernes: 9:00 a.m. – 12:00 p.m.<br>Sábados y domingos: 1:00 p.m. – 5:00 p.m.<br><b style="color:var(--ink)">Lunes cerrado.</b></p>
+            </div>
+          </div>
+ 
+          <div class="practical-item" style="--accent: var(--green);">
+            <div class="practical-icon">🎟</div>
+            <div>
+              <h3>Tarifas de entrada</h3>
+              <p>Niños de 2 a 12 años: $3.00<br>Personas de 13 años en adelante: $4.00<br>Aceptamos efectivo, tarjeta y Yappy.</p>
+            </div>
+          </div>
+ 
+          <div class="practical-item" style="--accent: var(--cyan);">
+            <div class="practical-icon">🧭</div>
+            <div>
+              <h3>Recorrido guiado y exhibiciones</h3>
+              <p>Cerca de 70 exhibiciones interactivas de ciencia, tecnología, comunicación, arte y naturaleza, con recorrido guiado y talleres por sala.</p>
+            </div>
+          </div>
+ 
+          <div class="practical-item" style="--accent: var(--orange);">
+            <div class="practical-icon">👥</div>
+            <div>
+              <h3>¿Vienen en grupo?</h3>
+              <p>Para grupos de 10 personas o más se debe solicitar reserva con anticipación para asignar personal y horario.</p>
+            </div>
+          </div>
+ 
+          <div class="practical-item" style="--accent: var(--purple);">
+            <div class="practical-icon">📞</div>
+            <div>
+              <h3>Contáctanos</h3>
+              <p>WhatsApp / Tel.: +507 230-3066<br>Correo: info@explorapanama.org</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="school-cta" id="escuelas">
+      <div class="container">
+        <div class="school-cta__box reveal">
+          <p class="section__kicker">Colegios y grupos</p>
+          <h2>Convierte tu próxima clase en una expedición.</h2>
+          <p>
+            Diseñamos giras pedagógicas y recorridos guiados con actividades alineadas
+            a ciencia, arte, tecnología y ambiente. Los estudiantes exploran nuestro
+            laboratorio científico, robótica, sendero ecológico y planetario mientras
+            aprenden jugando.
+          </p>
+ 
+          <div class="hero__proof" style="justify-content:center; margin: 6px 0 30px;">
+            <span class="proof-pill">🔬 Laboratorio científico</span>
+            <span class="proof-pill">🤖 Robótica</span>
+            <span class="proof-pill">🌌 Planetario</span>
+            <span class="proof-pill">🍃 Sendero ecológico</span>
+            <span class="proof-pill">🧭 Recorrido guiado</span>
+          </div>
+ 
+          <p style="max-width:680px; margin:0 auto 26px; color:var(--muted-2); font-weight:700;">
+            ℹ️ Reserva obligatoria para grupos de 10 personas o más, para asignarles personal y horario.
+          </p>
+ 
+          <div class="hero__actions" style="justify-content:center;">
+            <a class="btn btn--primary" data-form="grupos" href="#contacto" aria-label="Solicitar visita grupal o gira escolar">Solicitar visita grupal</a>
+            <a class="btn btn--whatsapp" data-wa="Hola Explora Panamá 👋 Soy docente/coordinador y quiero organizar una *gira escolar* (recorrido guiado, laboratorio, robótica, planetario, sendero ecológico). ¿Me ayudan con disponibilidad y requisitos de reserva?" aria-label="Coordinar gira escolar por WhatsApp">💬 Coordinar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="section multiuse" id="eventos-sala">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker">Sala multiuso · Eventos</p>
+          <h2 class="section__title">Tu evento, en un espacio que inspira.</h2>
+          <p class="section__text">
+            Explora Panamá cuenta con una sala multiuso para seminarios, conferencias,
+            capacitaciones, lanzamientos, cumpleaños y actividades privadas. Hay paquetes
+            disponibles según tu necesidad.
+          </p>
+        </div>
+ 
+        <div class="multiuse__grid">
+          <div class="reveal">
+            <ul class="feature-list">
+              <li>🎤 Seminarios y conferencias</li>
+              <li>🎓 Capacitaciones</li>
+              <li>🚀 Lanzamientos</li>
+              <li>🎉 Cumpleaños</li>
+              <li>🔒 Actividades privadas</li>
+              <li>❄️ Aire acondicionado</li>
+              <li>🪑 Sillas y mesas</li>
+              <li>🚗 Estacionamientos</li>
+            </ul>
+            <p style="color:var(--muted-2); font-weight:700; margin:0 0 24px;">
+              🎈 Posibilidad de decorar y de llevar boquitas/refrescos según el paquete.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" data-form="grupos" data-service="Sala de conferencia" href="#contacto" aria-label="Consultar paquetes de la sala multiuso">Consultar paquetes</a>
+              <a class="btn btn--whatsapp" data-wa="Hola Explora Panamá 👋 Quiero información sobre la *sala multiuso* para un evento (seminario / conferencia / capacitación / lanzamiento / cumpleaños / actividad privada). ¿Me comparten capacidad, paquetes y disponibilidad?" aria-label="Consultar sala multiuso por WhatsApp">💬 Consultar por WhatsApp</a>
+            </div>
+          </div>
+ 
+          <div class="multiuse__panel reveal">
+            <span class="multiuse__cap">👥 Capacidad aprox. 120 personas</span>
+            <h3>Sala Multiuso</h3>
+            <p>Ambiente seguro y climatizado, con mobiliario y estacionamiento, ideal para reuniones, celebraciones y actividades educativas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="section testimonials">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker">Historias reales</p>
+          <h2 class="section__title">Pequeños exploradores, grandes recuerdos.</h2>
+        </div>
+      </div>
+ 
+      <div class="testimonial-track">
+        <article class="quote">
+          <div class="quote__stars">★★★★★</div>
+          <p>“Mis hijos pasaron de exhibición en exhibición sin parar. Tocaron, preguntaron y salieron explicándome cómo funcionaba todo. Aprender se sintió como jugar.”</p>
+          <b>María · mamá de 2 niños</b>
+        </article>
+        <article class="quote">
+          <div class="quote__stars">★★★★★</div>
+          <p>“Llevé a mi grupo de 4° grado y el recorrido guiado conectó perfecto con la clase de ciencias. La parte del laboratorio fue lo que más los marcó.”</p>
+          <b>Prof. Ana · docente de primaria</b>
+        </article>
+        <article class="quote">
+          <div class="quote__stars">★★★★★</div>
+          <p>“Coordinamos la gira escolar por WhatsApp y todo estuvo listo a tiempo: personal asignado, horario y actividades por edad. Muy organizados.”</p>
+          <b>Coordinación · colegio bilingüe</b>
+        </article>
+        <article class="quote">
+          <div class="quote__stars">★★★★★</div>
+          <p>“El planetario y el sendero ecológico fueron el momento favorito de mi hija. Un espacio seguro y pensado de verdad para que los niños exploren.”</p>
+          <b>Carlos · papá explorador</b>
+        </article>
+        <article class="quote">
+          <div class="quote__stars">★★★★★</div>
+          <p>“Hicimos el cumpleaños en la sala multiuso y fue cómodo y diferente. Los niños se divirtieron y los papás también la pasaron bien.”</p>
+          <b>Familia · evento privado</b>
+        </article>
+      </div>
+    </section>
+ 
+    <section class="partners">
+      <div class="container partners__grid">
+        <div class="reveal">
+          <h2>Aliados que creen en la curiosidad.</h2>
+          <p>Sumamos fuerzas con organizaciones que creen en el futuro de Panamá.</p>
+        </div>
+ 
+        <div class="logo-grid">
+          <div class="logo">Aliado 01</div>
+          <div class="logo">Aliado 02</div>
+          <div class="logo">Red de Museos</div>
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN INSTAGRAM / COMUNIDAD -->
+<section class="section social-feed" id="comunidad">
+  <div class="container">
+    <div class="section__head reveal social-feed__head">
+      <p class="section__kicker">Comunidad Explora</p>
+      <h2 class="section__title">Así se vive la aventura en Explora Panamá.</h2>
+      <p class="section__text">
+        Mira momentos reales de familias, estudiantes, cursos, giras escolares y pequeños exploradores
+        descubriendo ciencia, arte, tecnología y naturaleza.
+      </p>
+    </div>
+
+    <div class="social-feed__frame reveal">
+      <div class="social-feed__glow" aria-hidden="true"></div>
+
+      <div class="social-feed__top">
+        <div>
+          <span class="social-feed__label">Instagram en vivo</span>
+          <h3>Experiencias, talleres y visitas recientes</h3>
+        </div>
+
+        <a
+          class="btn btn--ghost social-feed__btn"
+          href="https://www.instagram.com/explorapanama/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Ver Instagram de Explora Panamá"
+        >
+          Ver Instagram
+        </a>
+      </div>
+
+      <div class="social-feed__embed">
+        <div
+          class="embedsocial-hashtag"
+          data-ref="c40144f5fdce5e5f4f30f74bef05c7d188b3c4ce"
+          data-dynamicload="yes"
+          data-lazyload="yes"
+        >
+          <a
+            class="feed-powered-by-es feed-powered-by-es-feed-img es-widget-branding"
+            href="https://embedsocial.com/instagram-widget/"
+            target="_blank"
+            rel="noreferrer"
+            title="Instagram widget"
+          >
+            <img
+              src="https://embedsocial.com/cdn/icon/embedsocial-logo.webp"
+              alt="EmbedSocial"
+              loading="lazy"
+            >
+            <div class="es-widget-branding-text">Instagram widget</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+ 
+  <footer class="footer" id="contacto">
+    <div class="container footer__grid">
+      <div class="footer__copy reveal">
+        <a class="brand" href="#inicio" aria-label="Explora Panamá">
+          <span class="brand__mark">✦</span>
+          <span class="brand__text">
+            <strong>EXPLORA</strong>
+            <span>Ciencia · Arte · Aventura</span>
+          </span>
+        </a>
+ 
+        <h2>Hablemos de tu próxima visita.</h2>
+        <p>
+          Completa el formulario y al enviar se abrirá WhatsApp con todos tus datos
+          listos para que el equipo te responda y reserve más rápido.
+        </p>
+ 
+        <div class="contact-info">
+          <a href="https://api.whatsapp.com/send?phone=50766006327&text=Hola%20Explora%20Panam%C3%A1%2C%20quiero%20orientaci%C3%B3n%20sobre%20una%20visita." target="_blank" rel="noreferrer">💬 WhatsApp: +507 6600-6327</a>
+          <a href="tel:+5072303066">📞 Llámanos: +507 230-3066</a>
+          <a href="mailto:info@explorapanama.org">✉️ info@explorapanama.org</a>
+          <a href="https://maps.app.goo.gl/ZnhQaKEtCWXQDGP29" target="_blank" rel="noreferrer" aria-label="Ver ubicación en Google Maps">📍 Ave. Federico Guardia, frente a Condado del Rey</a>
+        </div>
+      </div>
+ 
+      <form class="contact-form reveal" id="contactForm">
+        <span class="form-reply">⚡ Respondemos por WhatsApp, normalmente el mismo día</span>
+ 
+        <!-- Selector de tipo de envío -->
+        <div class="form-tabs" role="tablist" aria-label="Tipo de consulta">
+          <button class="form-tab" type="button" role="tab" data-mode="general" aria-selected="true">Consulta general</button>
+          <button class="form-tab" type="button" role="tab" data-mode="grupos" aria-selected="false">Reservar grupo</button>
+        </div>
+ 
+        <!-- Datos de la persona (ambos modos) -->
+        <div class="form-row">
+          <div class="field">
+            <label for="nombre">Nombre <span class="req">*</span></label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" required />
+          </div>
+ 
+          <div class="field">
+            <label for="apellido">Apellido <span class="req">*</span></label>
+            <input id="apellido" name="apellido" type="text" autocomplete="family-name" required />
+          </div>
+        </div>
+ 
+        <!-- Solo consulta general -->
+        <div class="field general-only">
+          <label for="tipoConsulta">Tipo de consulta <span class="req">*</span></label>
+          <select id="tipoConsulta" name="tipoConsulta">
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option>Visita 1 a 5 personas</option>
+            <option>Visita grupos de más de 7</option>
+            <option>Empleo</option>
+            <option>Reserva de Sala de Conferencia</option>
+            <option>Donaciones</option>
+            <option>Otras consultas</option>
+          </select>
+        </div>
+ 
+        <!-- Métodos de contacto (ambos modos) -->
+        <div class="form-row">
+          <div class="field">
+            <label for="correo">Correo de contacto <span class="req">*</span></label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required />
+          </div>
+ 
+          <div class="field">
+            <label for="telefono">WhatsApp / Teléfono <span class="req">*</span></label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+507 6000-0000" required />
+          </div>
+        </div>
+ 
+        <div class="form-row">
+          <div class="field">
+            <label for="telefonoAlt">Teléfono alternativo</label>
+            <input id="telefonoAlt" name="telefonoAlt" type="tel" placeholder="Otro número de contacto" />
+          </div>
+ 
+          <div class="field">
+            <label for="contactoPreferido">¿Cómo prefieres que te contactemos? <span class="req">*</span></label>
+            <select id="contactoPreferido" name="contactoPreferido" required>
+              <option value="" selected disabled>Selecciona una opción</option>
+              <option>WhatsApp</option>
+              <option>Llamada telefónica</option>
+              <option>Correo electrónico</option>
+            </select>
+          </div>
+        </div>
+ 
+        <div class="field">
+          <label for="mejorHorario">Mejor horario para contactarte</label>
+          <select id="mejorHorario" name="mejorHorario">
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option>Mañana (8 a.m. – 12 p.m.)</option>
+            <option>Tarde (12 p.m. – 5 p.m.)</option>
+            <option>Cualquier horario</option>
+          </select>
+        </div>
+ 
+        <!-- Solo reserva de grupos -->
+        <div class="group-only" id="groupFields">
+          <div class="subblock">
+            <p class="subblock__title">Datos del grupo (para asignar personal y agenda)</p>
+ 
+            <div class="form-row">
+              <div class="field">
+                <label for="tipoGrupo">Tipo de grupo <span class="req">*</span></label>
+                <select id="tipoGrupo" name="tipoGrupo">
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option>Colegio / Escuela</option>
+                  <option>Cumpleaños</option>
+                  <option>Empresa / Corporativo</option>
+                  <option>Grupo familiar grande</option>
+                  <option>Campamento / Curso</option>
+                  <option>Sala de conferencia</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+ 
+              <div class="field">
+                <label for="institucion">Institución u organización</label>
+                <input id="institucion" name="institucion" type="text" placeholder="Nombre del colegio o empresa" />
+              </div>
+            </div>
+ 
+            <div class="form-row">
+              <div class="field">
+                <label for="cantNinos">Cantidad de niños <span class="req">*</span></label>
+                <input id="cantNinos" name="cantNinos" type="number" min="1" placeholder="Ej: 25" />
+              </div>
+ 
+              <div class="field">
+                <label for="cantAdultos">Adultos / acompañantes <span class="req">*</span></label>
+                <input id="cantAdultos" name="cantAdultos" type="number" min="0" placeholder="Ej: 4" />
+              </div>
+            </div>
+ 
+            <div class="field">
+              <label for="edades">Rango de edades de los niños <span class="req">*</span></label>
+              <input id="edades" name="edades" type="text" placeholder="Ej: de 5 a 8 años" />
+            </div>
+ 
+            <div class="form-row">
+              <div class="field">
+                <label for="fecha">Fecha tentativa <span class="req">*</span></label>
+                <input id="fecha" name="fecha" type="date" />
+              </div>
+ 
+              <div class="field">
+                <label for="fechaAlt">Fecha alternativa</label>
+                <input id="fechaAlt" name="fechaAlt" type="date" />
+              </div>
+            </div>
+ 
+            <div class="form-row">
+              <div class="field">
+                <label for="franja">Franja horaria preferida <span class="req">*</span></label>
+                <select id="franja" name="franja">
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option>Mañana (9 a.m. – 12 p.m.)</option>
+                  <option>Tarde (1 p.m. – 5 p.m.)</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+ 
+              <div class="field">
+                <label for="duracion">Duración estimada</label>
+                <select id="duracion" name="duracion">
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option>1 hora</option>
+                  <option>1 hora y media</option>
+                  <option>2 horas</option>
+                  <option>Medio día</option>
+                  <option>Día completo</option>
+                </select>
+              </div>
+            </div>
+ 
+            <div class="field">
+              <label>Áreas de interés</label>
+              <div class="chips" id="areasChips">
+                <label class="chip"><input type="checkbox" name="areas" value="Ciencia" /> ⚛ Ciencia</label>
+                <label class="chip"><input type="checkbox" name="areas" value="Arte" /> ✺ Arte</label>
+                <label class="chip"><input type="checkbox" name="areas" value="Tecnología / Robótica" /> 🤖 Tecnología</label>
+                <label class="chip"><input type="checkbox" name="areas" value="Naturaleza" /> 🍃 Naturaleza</label>
+                <label class="chip"><input type="checkbox" name="areas" value="Sala de conferencia" /> 🎤 Sala de conferencia</label>
+              </div>
+            </div>
+ 
+            <div class="form-row">
+              <div class="field">
+                <label for="cotizacion">¿Necesitas cotización o factura formal?</label>
+                <select id="cotizacion" name="cotizacion">
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option>Sí, necesito cotización formal</option>
+                  <option>No, solo información</option>
+                </select>
+              </div>
+ 
+              <div class="field">
+                <label for="requerimientos">Requerimientos especiales / accesibilidad</label>
+                <input id="requerimientos" name="requerimientos" type="text" placeholder="Alergias, movilidad, etc." />
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="field">
+          <label for="detalles">Detalles adicionales</label>
+          <textarea id="detalles" name="detalles" placeholder="Cuéntanos cualquier detalle importante para preparar tu visita."></textarea>
+        </div>
+ 
+        <div class="check">
+          <input id="apruebaWhatsapp" name="apruebaWhatsapp" type="checkbox" />
+          <label for="apruebaWhatsapp">
+            Apruebo recibir comunicaciones por WhatsApp sobre actividades del centro.
+          </label>
+        </div>
+ 
+        <button class="btn btn--whatsapp btn--block" type="submit" id="submitBtn">💬 Enviar consulta por WhatsApp</button>
+        <p class="form-note">
+          Al enviar, se abrirá WhatsApp con el mensaje preparado con tus datos. Solo debes presionar enviar dentro de WhatsApp.
+        </p>
+      </form>
+    </div>
+ 
+    <div class="container footer-bottom">
+      <span>© 2026 Explora Panamá. Todos los derechos reservados.</span>
+      <span>Instagram · Facebook · TikTok · YouTube</span>
+    </div>
+  </footer>
+ 
+  <a class="whatsapp-float" href="https://api.whatsapp.com/send?phone=50766006327&text=Hola%20Explora%20Panam%C3%A1%2C%20quiero%20orientaci%C3%B3n%20sobre%20una%20visita." target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.7 12.7 0 01-2-6.8C3.2 8.9 8.9 3.2 16 3.2S28.8 8.9 28.8 16 23.1 28.8 16 28.8zm7.2-9.5c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5-.1-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.4z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+ 
+  <!-- GSAP + ScrollTrigger cargados de forma no bloqueante. -->
+  <script>
+    (function () {
+      const WHATSAPP_PHONE = "50766006327";
+      const WHATSAPP_API = "https://api.whatsapp.com/send";
+      const GSAP_URL = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js";
+      const SCROLL_TRIGGER_URL = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js";
+ 
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let loaderRemoved = false;
+ 
+      // Abre WhatsApp con un mensaje precargado.
+      function openWhatsApp(message) {
+        const url = WHATSAPP_API + "?phone=" + WHATSAPP_PHONE + "&text=" + encodeURIComponent(message);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+ 
+      function removeLoader() {
+        if (loaderRemoved) return;
+        loaderRemoved = true;
+ 
+        const loader = document.querySelector(".loader");
+        if (!loader) return;
+ 
+        loader.style.transition = "transform .75s cubic-bezier(.77,0,.175,1), opacity .55s ease";
+        loader.style.transform = "translateY(-100%)";
+        loader.style.opacity = "0";
+ 
+        window.setTimeout(function () {
+          if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 780);
+      }
+ 
+      const loaderSafetyTimer = window.setTimeout(removeLoader, 3800);
+ 
+      function ready(callback) {
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", callback, { once: true });
+        } else {
+          callback();
+        }
+      }
+ 
+      function loadScript(src, timeoutMs) {
+        timeoutMs = timeoutMs || 5500;
+ 
+        return new Promise(function (resolve, reject) {
+          const existing = document.querySelector('script[src="' + src + '"]');
+          if (existing) {
+            existing.addEventListener("load", resolve, { once: true });
+            existing.addEventListener("error", reject, { once: true });
+            return;
+          }
+ 
+          const script = document.createElement("script");
+          let settled = false;
+ 
+          const timer = window.setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            script.remove();
+            reject(new Error("Timeout cargando " + src));
+          }, timeoutMs);
+ 
+          script.src = src;
+          script.async = true;
+ 
+          script.onload = function () {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            resolve();
+          };
+ 
+          script.onerror = function () {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            reject(new Error("No se pudo cargar " + src));
+          };
+ 
+          document.head.appendChild(script);
+        });
+      }
+ 
+      // ---- Formulario con dos modos: general y grupos ----
+      const FORM_MODES = {
+        general: { tab: "general" },
+        grupos: { tab: "grupos" }
+      };
+ 
+      let currentMode = "general";
+ 
+      function val(form, name) {
+        const el = form.elements[name];
+        return el ? String(el.value || "").trim() : "";
+      }
+ 
+      function setFormMode(mode, options) {
+        options = options || {};
+        if (!FORM_MODES[mode]) mode = "general";
+        currentMode = mode;
+ 
+        const form = document.getElementById("contactForm");
+        if (!form) return;
+ 
+        // Pestañas
+        document.querySelectorAll(".form-tab").forEach(function (tab) {
+          tab.setAttribute("aria-selected", tab.dataset.mode === mode ? "true" : "false");
+        });
+ 
+        const groupFields = document.getElementById("groupFields");
+        const generalBlock = form.querySelector(".general-only");
+        const submitBtn = document.getElementById("submitBtn");
+        const isGroup = mode === "grupos";
+ 
+        // Mostrar/ocultar bloques
+        if (groupFields) groupFields.classList.toggle("is-active", isGroup);
+        if (generalBlock) generalBlock.classList.toggle("is-hidden", isGroup);
+ 
+        // Campos obligatorios según el modo
+        const generalRequired = ["tipoConsulta"];
+        const groupRequired = ["tipoGrupo", "cantNinos", "cantAdultos", "edades", "fecha", "franja"];
+ 
+        generalRequired.forEach(function (name) {
+          const el = form.elements[name];
+          if (el) el.required = !isGroup;
+        });
+        groupRequired.forEach(function (name) {
+          const el = form.elements[name];
+          if (el) el.required = isGroup;
+        });
+ 
+        if (submitBtn) {
+          submitBtn.textContent = isGroup
+            ? "💬 Solicitar reserva por WhatsApp"
+            : "💬 Enviar consulta por WhatsApp";
+        }
+ 
+        // Preseleccionar un área de interés si vino desde un botón (ej: Sala de conferencia)
+        if (options.service) {
+          const chip = form.querySelector('input[name="areas"][value="' + options.service + '"]');
+          if (chip) chip.checked = true;
+        }
+      }
+ 
+      function buildGeneralMessage(form) {
+        const lines = [
+          "Hola Explora Panamá 👋 Quiero hacer una *consulta general*.",
+          "",
+          "👤 Nombre: " + val(form, "nombre") + " " + val(form, "apellido"),
+          "📋 Tipo de consulta: " + (val(form, "tipoConsulta") || "No indicado"),
+          "",
+          "📞 Datos de contacto:",
+          "• WhatsApp/Teléfono: " + val(form, "telefono"),
+          "• Teléfono alternativo: " + (val(form, "telefonoAlt") || "No indicado"),
+          "• Correo: " + val(form, "correo"),
+          "• Contacto preferido: " + (val(form, "contactoPreferido") || "No indicado"),
+          "• Mejor horario: " + (val(form, "mejorHorario") || "No indicado"),
+          "",
+          "📝 Detalles: " + (val(form, "detalles") || "No indicado"),
+          "✅ Aprueba comunicaciones por WhatsApp: " + (form.apruebaWhatsapp.checked ? "Sí" : "No")
+        ];
+        return lines.join("\n");
+      }
+ 
+      function buildGroupMessage(form) {
+        const areas = Array.prototype.slice
+          .call(form.querySelectorAll('input[name="areas"]:checked'))
+          .map(function (el) { return el.value; });
+ 
+        const lines = [
+          "Hola Explora Panamá 👋 Quiero *reservar una visita para un grupo*.",
+          "",
+          "👤 Solicitante: " + val(form, "nombre") + " " + val(form, "apellido"),
+          "",
+          "👥 Datos del grupo:",
+          "• Tipo de grupo: " + (val(form, "tipoGrupo") || "No indicado"),
+          "• Institución/organización: " + (val(form, "institucion") || "No indicado"),
+          "• Cantidad de niños: " + (val(form, "cantNinos") || "No indicado"),
+          "• Adultos/acompañantes: " + (val(form, "cantAdultos") || "No indicado"),
+          "• Edades: " + (val(form, "edades") || "No indicado"),
+          "",
+          "📅 Agenda:",
+          "• Fecha tentativa: " + (val(form, "fecha") || "No indicado"),
+          "• Fecha alternativa: " + (val(form, "fechaAlt") || "No indicado"),
+          "• Franja horaria: " + (val(form, "franja") || "No indicado"),
+          "• Duración estimada: " + (val(form, "duracion") || "No indicado"),
+          "",
+          "🎯 Áreas de interés: " + (areas.length ? areas.join(", ") : "No indicado"),
+          "🧾 Cotización/factura: " + (val(form, "cotizacion") || "No indicado"),
+          "♿ Requerimientos especiales: " + (val(form, "requerimientos") || "No indicado"),
+          "",
+          "📞 Datos de contacto:",
+          "• WhatsApp/Teléfono: " + val(form, "telefono"),
+          "• Teléfono alternativo: " + (val(form, "telefonoAlt") || "No indicado"),
+          "• Correo: " + val(form, "correo"),
+          "• Contacto preferido: " + (val(form, "contactoPreferido") || "No indicado"),
+          "• Mejor horario: " + (val(form, "mejorHorario") || "No indicado"),
+          "",
+          "📝 Detalles: " + (val(form, "detalles") || "No indicado"),
+          "✅ Aprueba comunicaciones por WhatsApp: " + (form.apruebaWhatsapp.checked ? "Sí" : "No")
+        ];
+        return lines.join("\n");
+      }
+ 
+      function initForm() {
+        const form = document.getElementById("contactForm");
+        if (!form) return;
+ 
+        // Pestañas
+        document.querySelectorAll(".form-tab").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            setFormMode(tab.dataset.mode);
+          });
+        });
+ 
+        setFormMode("general");
+ 
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+ 
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+ 
+          const message = currentMode === "grupos"
+            ? buildGroupMessage(form)
+            : buildGeneralMessage(form);
+ 
+          openWhatsApp(message);
+        });
+      }
+ 
+      // Botones/links de contacto: o abren WhatsApp directo, o llevan al formulario en el modo correcto.
+      function initCtaButtons() {
+        document.addEventListener("click", function (event) {
+          const trigger = event.target.closest("[data-wa], [data-form]");
+          if (!trigger) return;
+ 
+          // Mensaje directo a WhatsApp
+          if (trigger.hasAttribute("data-wa")) {
+            event.preventDefault();
+            openWhatsApp(trigger.getAttribute("data-wa"));
+            return;
+          }
+ 
+          // Lleva al formulario y fija el modo
+          if (trigger.hasAttribute("data-form")) {
+            const mode = trigger.getAttribute("data-form");
+            const service = trigger.getAttribute("data-service");
+            setFormMode(mode, { service: service });
+ 
+            const target = document.getElementById("contacto");
+            if (target) {
+              event.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              window.setTimeout(function () {
+                const first = document.getElementById("nombre");
+                if (first) first.focus({ preventScroll: true });
+              }, 650);
+            }
+          }
+        });
+      }
+ 
+      function initMobileMenu() {
+        const button = document.querySelector(".mobile-button");
+        const links = document.querySelector(".nav__links");
+        if (!button || !links) return;
+ 
+        button.addEventListener("click", function () {
+          const isOpen = links.classList.toggle("is-open");
+ 
+          Object.assign(links.style, {
+            display: isOpen ? "flex" : "",
+            position: isOpen ? "absolute" : "",
+            left: isOpen ? "14px" : "",
+            right: isOpen ? "14px" : "",
+            top: isOpen ? "78px" : "",
+            padding: isOpen ? "18px" : "",
+            borderRadius: isOpen ? "22px" : "",
+            background: isOpen ? "rgba(5,5,13,.96)" : "",
+            border: isOpen ? "1px solid rgba(255,255,255,.12)" : "",
+            flexDirection: isOpen ? "column" : "",
+            alignItems: isOpen ? "flex-start" : "",
+            boxShadow: isOpen ? "0 24px 70px rgba(0,0,0,.42)" : ""
+          });
+        });
+ 
+        links.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            if (links.classList.contains("is-open")) button.click();
+          });
+        });
+      }
+ 
+      function initAnimations() {
+        try {
+          const hasGSAP = window.gsap && window.ScrollTrigger;
+ 
+          if (!hasGSAP || prefersReducedMotion) {
+            window.clearTimeout(loaderSafetyTimer);
+            removeLoader();
+            return;
+          }
+ 
+          gsap.registerPlugin(ScrollTrigger);
+ 
+          const loaderTl = gsap.timeline({
+            defaults: { ease: "power3.out" },
+            onComplete: function () {
+              window.clearTimeout(loaderSafetyTimer);
+              removeLoader();
+            }
+          });
+ 
+          loaderTl
+            .to(".loader__progress", { width: "100%", duration: 0.8 })
+            .to(".loader__mark", { rotate: 180, scale: 1.08, duration: 0.42 }, "<.12")
+            .to(".loader", { yPercent: -100, duration: 0.72, ease: "power4.inOut" })
+            .from(".site-header", { y: -100, opacity: 0, duration: 0.75 }, "-=.38")
+            .from(".hero__title .line span", {
+              yPercent: 120,
+              rotate: 4,
+              stagger: 0.12,
+              duration: 1.05,
+              ease: "power4.out"
+            }, "-=.45")
+            .from(".kicker, .hero__lead, .hero__actions, .hero__proof", {
+              y: 28,
+              opacity: 0,
+              stagger: 0.09,
+              duration: 0.8
+            }, "-=.7")
+            .from(".cinema-card", {
+              scale: 0.82,
+              opacity: 0,
+              rotate: -4,
+              duration: 1.15,
+              ease: "power4.out"
+            }, "-=1");
+ 
+          gsap.to(".hero__orb--a", {
+            y: 170,
+            x: 80,
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+          });
+ 
+          gsap.to(".hero__orb--b", {
+            y: 210,
+            x: -120,
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+          });
+ 
+          gsap.to(".cinema-card", {
+            y: -90,
+            rotateY: -8,
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.1 }
+          });
+ 
+          gsap.to(".portal", {
+            scale: 1.17,
+            opacity: 0.35,
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+          });
+ 
+          gsap.utils.toArray(".floating-symbol").forEach(function (item, index) {
+            gsap.to(item, {
+              y: index % 2 === 0 ? -38 : 38,
+              x: index % 2 === 0 ? 20 : -20,
+              rotate: index % 2 === 0 ? 8 : -8,
+              duration: 3 + index * 0.25,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true
+            });
+          });
+ 
+          gsap.from(".kawaii-icons .icon-card", {
+            y: 70,
+            opacity: 0,
+            rotate: 4,
+            stagger: 0.12,
+            duration: 0.9,
+            ease: "back.out(1.6)"
+          });
+ 
+          const marqueeTrack = document.querySelector(".marquee__track");
+          if (marqueeTrack) {
+            gsap.to(marqueeTrack, {
+              xPercent: -50,
+              ease: "none",
+              scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1 }
+            });
+          }
+ 
+          gsap.utils.toArray(".reveal").forEach(function (element) {
+            gsap.from(element, {
+              y: 54,
+              opacity: 0,
+              duration: 0.9,
+              ease: "power3.out",
+              scrollTrigger: { trigger: element, start: "top 82%" }
+            });
+          });
+ 
+          gsap.utils.toArray(".world-card").forEach(function (card, index) {
+            gsap.from(card, {
+              y: 90,
+              opacity: 0,
+              rotateX: 10,
+              duration: 0.9,
+              delay: index * 0.06,
+              ease: "power3.out",
+              scrollTrigger: { trigger: card, start: "top 86%" }
+            });
+ 
+            gsap.to(card, {
+              y: index % 2 === 0 ? -42 : 42,
+              scrollTrigger: { trigger: ".worlds", start: "top bottom", end: "bottom top", scrub: true }
+            });
+          });
+ 
+          gsap.utils.toArray(".parallax-card").forEach(function (card) {
+            gsap.fromTo(card,
+              { y: 80, scale: 0.94 },
+              {
+                y: -80,
+                scale: 1,
+                ease: "none",
+                scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1 }
+              }
+            );
+ 
+            const glyph = card.querySelector(".story-art__glyph");
+            if (glyph) {
+              gsap.to(glyph, {
+                rotate: 8,
+                scale: 1.08,
+                scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true }
+              });
+            }
+          });
+ 
+          gsap.from(".event-cinema", {
+            clipPath: "inset(18% 12% 18% 12% round 42px)",
+            opacity: 0.5,
+            duration: 1.1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: ".event-cinema", start: "top 78%" }
+          });
+ 
+          gsap.to(".event-cloud", {
+            x: -120,
+            y: -40,
+            rotate: -4,
+            scrollTrigger: { trigger: ".event-cinema", start: "top bottom", end: "bottom top", scrub: 1 }
+          });
+ 
+          const testimonialTrack = document.querySelector(".testimonial-track");
+          if (testimonialTrack) {
+            function testimonialDistance() {
+              return Math.max(0, testimonialTrack.scrollWidth - window.innerWidth + 40);
+            }
+ 
+            gsap.to(testimonialTrack, {
+              x: function () { return -testimonialDistance(); },
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".testimonials",
+                start: "top top",
+                end: function () { return "+=" + testimonialDistance(); },
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true
+              }
+            });
+          }
+ 
+          gsap.utils.toArray(".logo").forEach(function (logo, index) {
+            gsap.from(logo, {
+              y: 50,
+              opacity: 0,
+              duration: 0.75,
+              delay: index * 0.08,
+              ease: "back.out(1.4)",
+              scrollTrigger: { trigger: logo, start: "top 88%" }
+            });
+          });
+ 
+          const cursor = document.querySelector(".cursor-glow");
+          if (cursor) {
+            window.addEventListener("pointermove", function (event) {
+              gsap.to(cursor, { x: event.clientX, y: event.clientY, duration: 0.35, ease: "power3.out" });
+            });
+          }
+ 
+          ScrollTrigger.refresh();
+        } catch (error) {
+          console.warn("No se pudieron inicializar las animaciones. El sitio seguirá cargando sin GSAP.", error);
+          window.clearTimeout(loaderSafetyTimer);
+          removeLoader();
+        }
+      }
+ 
+      ready(function () {
+        initForm();
+        initCtaButtons();
+        initMobileMenu();
+ 
+        loadScript(GSAP_URL)
+          .then(function () { return loadScript(SCROLL_TRIGGER_URL); })
+          .then(initAnimations)
+          .catch(function (error) {
+            console.warn("GSAP no cargó. Se muestra la versión estática.", error);
+            window.clearTimeout(loaderSafetyTimer);
+            removeLoader();
+          });
+      });
+    })();
+  </script>
+  <script>
+  (function(d, s, id) {
+    var js;
+    if (d.getElementById(id)) return;
+
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://embedsocial.com/cdn/ht.js";
+    js.async = true;
+    js.defer = true;
+
+    d.getElementsByTagName("head")[0].appendChild(js);
+  }(document, "script", "EmbedSocialHashtagScript"));
+</script>
+</body>
+</html>
